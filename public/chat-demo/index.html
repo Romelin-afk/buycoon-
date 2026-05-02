@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BuyCoon! Chat - Marketplace Premium</title>
+
+  <link rel="stylesheet" href="/chat-demo/style.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script defer src="/chat-demo/script.js"></script>
+</head>
+<body>
+  <div class="app-wrapper">
+    <div class="chat-container">
+      <aside class="chat-sidebar" id="chatSidebar">
+        <header class="sidebar-header">
+          <div class="brand">
+            <span class="logo">B!</span>
+            <h1>BuyCoon!</h1>
+          </div>
+          <div class="header-actions">
+            <button class="icon-btn" title="Nuevo Chat">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="search-container">
+          <div class="search-input-wrapper">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="chatSearch" placeholder="Buscar mensajes o usuarios..." />
+          </div>
+        </div>
+
+        <div class="filter-tabs">
+          <button class="tab active" data-filter="all">Todos</button>
+          <button class="tab" data-filter="buying">Comprando</button>
+          <button class="tab" data-filter="selling">Vendiendo</button>
+        </div>
+
+        <div class="chat-list" id="chatList"></div>
+      </aside>
+
+      <main class="chat-main" id="chatMain">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-content">
+            <div class="empty-icon">💬</div>
+            <h2>Tus Mensajes</h2>
+            <p>Selecciona una conversación para empezar a negociar en BuyCoon!</p>
+          </div>
+        </div>
+
+        <div class="active-chat" id="activeChat" style="display: none;">
+          <header class="chat-header">
+            <button class="back-btn" id="backBtn">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            </button>
+            <div class="user-meta">
+              <div class="avatar-wrapper">
+                <img id="headerAvatar" src="" alt="Avatar" />
+                <span class="status-indicator online"></span>
+              </div>
+              <div class="user-details">
+                <h3 id="headerUserName">Nombre Usuario</h3>
+                <span id="headerUserStatus" class="status-text">En línea</span>
+              </div>
+            </div>
+            <div class="product-mini-card" id="headerProduct">
+              <img id="headerProductImg" src="" alt="Producto" />
+              <div class="product-info">
+                <span id="headerProductName">Producto</span>
+                <strong id="headerProductPrice">$0.00</strong>
+              </div>
+            </div>
+          </header>
+
+          <div class="messages-viewport" id="messagesViewport">
+            <div class="messages-container" id="messagesContainer"></div>
+            <div id="typingIndicator" class="typing-indicator" style="display: none;">
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+          </div>
+
+          <footer class="chat-footer">
+            <div class="composer-actions">
+              <button class="icon-btn" title="Adjuntar foto">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+              </button>
+              <button class="icon-btn" title="Ubicación">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              </button>
+            </div>
+            <form class="message-form" id="messageForm">
+              <input type="text" id="messageInput" placeholder="Escribe tu propuesta..." autocomplete="off" />
+              <button type="submit" class="send-btn" id="sendBtn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              </button>
+            </form>
+          </footer>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
